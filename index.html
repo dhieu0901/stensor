@@ -1,28 +1,36 @@
 <!doctype html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi" data-theme="dark" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stensor AI | Ứng dụng AI vào vận hành doanh nghiệp</title>
+    <title>STENSOR — Make AI Work for People | Vietnam · AI · Tensor</title>
     <meta
       name="description"
-      content="Công cụ và quy trình AI đo được hiệu quả thực tế cho doanh nghiệp vừa và nhỏ, trung tâm đào tạo và nhà bán hàng thương mại điện tử."
+      content="STENSOR xây dựng sản phẩm và quy trình Trí tuệ nhân tạo ứng dụng thực tế cho Vận hành doanh nghiệp, Giáo dục đào tạo và Thương mại điện tử tại Việt Nam."
     />
-    <meta property="og:title" content="Stensor AI | Make AI Work for People" />
+    <meta property="og:title" content="STENSOR — Make AI Work for People" />
     <meta
       property="og:description"
-      content="Triển khai AI ứng dụng vào vận hành doanh nghiệp, giáo dục đào tạo và thương mại điện tử tại Việt Nam."
+      content="Vietnam · AI · Tensor — Đưa AI vào vận hành doanh nghiệp, giáo dục đào tạo và thương mại điện tử."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Patrick+Hand&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var saved = localStorage.getItem('stensor-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#F6F4EC] text-[#14121F] antialiased selection:bg-[#C6F135] selection:text-[#14121F]">
+  <body class=" antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,46 +1,97 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --bg-page: #F5F4EE;
+  /* Default: Rich Studio Dark Mode (warm obsidian charcoal + gold/teal/ocean S-Tensor DNA) */
+  :root,
+  [data-theme="dark"] {
+    --bg-canvas: #0A0D12;
+    --bg-alt: #0E131B;
+    --bg-surface: #131923;
+    --bg-surface-2: #1A2230;
+    --bg-glass: rgba(10, 13, 18, 0.82);
+
+    --ink-primary: #F4F3EE;
+    --ink-secondary: #B0B8C6;
+    --ink-muted: #7C8597;
+
+    --line-subtle: rgba(244, 243, 238, 0.11);
+    --line-strong: rgba(244, 243, 238, 0.24);
+
+    --brand-gold: #FFC933;
+    --brand-teal: #22C9B4;
+    --brand-blue: #3B82F6;
+    --brand-coral: #F26A44;
+
+    --cta-bg: #FFC933;
+    --cta-ink: #0A0D12;
+    --note-ink: #FFD54F;
+    --dot-grid: rgba(244, 243, 238, 0.055);
+  }
+
+  /* Daylight Warm Archival Paper Mode */
+  [data-theme="light"] {
+    --bg-canvas: #F5F3EC;
+    --bg-alt: #ECE9DF;
     --bg-surface: #FFFFFF;
-    --bg-subtle: #ECEAE1;
-    --bg-obsidian: #070B18;
-    --bg-obsidian-card: #0E1428;
+    --bg-surface-2: #F0EDE3;
+    --bg-glass: rgba(245, 243, 236, 0.86);
 
-    --ink-primary: #12131A;
-    --ink-secondary: #464856;
-    --ink-muted: #66697A;
-    --ink-inverse: #F6F7FB;
-    --ink-inverse-muted: #A7B0C6;
+    --ink-primary: #12161F;
+    --ink-secondary: #434B59;
+    --ink-muted: #6C7483;
 
-    --line-default: #DFDDD2;
-    --line-strong: #12131A;
+    --line-subtle: rgba(18, 22, 31, 0.12);
+    --line-strong: rgba(18, 22, 31, 0.26);
 
-    --accent-primary: #4F35F0;
-    --accent-teal: #1CC8B6;
-    --accent-gold: #F8C630;
-    --accent-blue: #4679F6;
+    --brand-gold: #D99600;
+    --brand-teal: #0D8A7B;
+    --brand-blue: #2563EB;
+    --brand-coral: #D8512B;
+
+    --cta-bg: #12161F;
+    --cta-ink: #F5F3EC;
+    --note-ink: #C84B24;
+    --dot-grid: rgba(18, 22, 31, 0.06);
   }
 
   html {
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background-color: var(--bg-page);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    scroll-padding-top: 5rem;
+    /* Prevent sticky header from ever clipping section headings on anchor jump */
+    scroll-padding-top: 6rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: #FFC933;
+    color: #0A0D12;
   }
 
   code,
   pre,
   .font-mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-serif-editorial {
+    font-family: "Newsreader", Georgia, serif;
+  }
+
+  .font-hand {
+    font-family: "Patrick Hand", cursive, sans-serif;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-teal);
-    outline-offset: 2px;
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 3px;
   }
 
   button,
@@ -51,89 +102,28 @@
   }
 }
 
-.btn-tactile {
+.bg-dot-field {
+  background-image: radial-gradient(var(--dot-grid) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+}
+
+.stensor-s-gradient-text {
+  background: linear-gradient(95deg, #FFC933 0%, #34D399 48%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tactile-press {
   transition:
     transform 160ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 160ms ease-out,
-    border-color 160ms ease-out,
-    color 160ms ease-out,
-    box-shadow 160ms ease-out;
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-.btn-tactile:active {
+.tactile-press:active {
   transform: scale(0.97);
-}
-
-/* Precision architectural grids */
-.bg-hero-blueprint {
-  background-color: #070B18;
-  background-image:
-    radial-gradient(ellipse 75% 60% at 70% 35%, rgba(28, 200, 182, 0.11), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 20% 20%, rgba(70, 121, 246, 0.10), transparent 65%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-}
-
-.bg-ledger-grid {
-  background-size: 36px 36px;
-  background-image:
-    linear-gradient(to right, rgba(18, 19, 26, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 19, 26, 0.035) 1px, transparent 1px);
-}
-
-/* Brand gradient hairline derived strictly from official S-TENSOR emblem (Gold -> Teal -> Sapphire) */
-.stensor-brand-line {
-  background: linear-gradient(90deg, #F8C630 0%, #1CC8B6 50%, #4679F6 100%);
-}
-
-/* Cursor-tracked subtle border spotlight for dark bento cards */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-card::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    360px circle at var(--spot-x, -200px) var(--spot-y, -200px),
-    rgba(28, 200, 182, 0.55),
-    rgba(248, 198, 48, 0.18) 45%,
-    transparent 75%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 220ms ease-out;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-@keyframes tensorPulse {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
-.animate-tensor-pulse {
-  animation: tensorPulse 2.8s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

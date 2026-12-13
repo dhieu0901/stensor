@@ -1,200 +1,226 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import type { Lang, SiteDictionary } from '../data/siteContent';
+import {
+  Globe,
+  ChevronDown,
+  Check,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ArrowUpRight,
+} from 'lucide-react';
+import type { Lang, SiteDictionary, ThemeMode } from '../data/siteContent';
 import { StensorLogo } from './StensorLogo';
 
 interface HeaderProps {
   lang: Lang;
-  onToggleLang: (next: Lang) => void;
+  onChangeLang: (next: Lang) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   t: SiteDictionary['nav'];
 }
 
-const SECTION_IDS = ['story', 'solutions', 'capabilities', 'news', 'offices', 'careers'];
-
-export function Header({ lang, onToggleLang, t }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function Header({
+  lang,
+  onChangeLang,
+  theme,
+  onToggleTheme,
+  t,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setLangMenuOpen(false);
+      }
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-28% 0px -55% 0px', threshold: 0.05 },
-    );
-
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    const onClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onClickOutside);
+    };
   }, []);
 
-  const navItems = [
-    { id: 'story', href: '#story', label: t.story },
-    { id: 'solutions', href: '#solutions', label: t.solutions },
-    { id: 'capabilities', href: '#capabilities', label: t.capabilities },
-    { id: 'news', href: '#news', label: t.news },
-    { id: 'offices', href: '#offices', label: t.offices },
-    { id: 'careers', href: '#careers', label: t.careers },
+  const navLinks = [
+    { href: '#story', label: t.story },
+    { href: '#solutions', label: t.solutions },
+    { href: '#capabilities', label: t.capabilities },
+    { href: '#workflow', label: t.workflow },
+    { href: '#studio', label: t.studio },
   ];
 
-  const isOnDarkHero = !scrolled && !mobileOpen;
+  const languages: { code: Lang; label: string; tag: string }[] = [
+    { code: 'vi', label: 'Tiếng Việt', tag: 'VN' },
+    { code: 'en', label: 'English', tag: 'EN' },
+  ];
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-30 transition-colors duration-200 ease-out ${
-        isOnDarkHero
-          ? 'border-b border-white/8 bg-[#070B18]/75 backdrop-blur-md'
-          : 'border-b border-[#DFDDD2] bg-[#F5F4EE]/92 shadow-[0_1px_3px_rgba(18,19,26,0.05)] backdrop-blur-md'
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-250 ${
+        scrolled || mobileOpen
+          ? 'border-b border-[var(--line-subtle)] bg-[var(--bg-glass)] backdrop-blur-md'
+          : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#top"
-          onClick={() => setActiveSection('')}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-lg pr-2"
-          aria-label="Stensor AI trang chủ"
+          className="inline-flex min-h-11 shrink-0 items-center"
+          aria-label="STENSOR trang chủ"
         >
-          <StensorLogo variant={isOnDarkHero ? 'dark' : 'light'} />
+          <StensorLogo size="sm" showSubline />
         </a>
 
-        <nav aria-label="Điều hướng chính" className="hidden lg:flex lg:items-center lg:gap-0.5">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`relative inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
-                  isOnDarkHero
-                    ? isActive
-                      ? 'text-white'
-                      : 'text-[#B5BED4] hover:text-white'
-                    : isActive
-                      ? 'text-[#12131A]'
-                      : 'text-[#464856] hover:text-[#12131A]'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="header-active-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className={`absolute inset-0 -z-10 rounded-lg ${
-                      isOnDarkHero ? 'bg-white/10' : 'bg-[#E7E4D8]'
-                    }`}
-                  />
-                )}
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
+        <nav aria-label="Điều hướng chính" className="hidden lg:flex lg:items-center lg:gap-1">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3.5 text-[13.5px] font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 sm:flex">
-          <div
-            role="group"
-            aria-label="Chọn ngôn ngữ"
-            className={`relative inline-flex h-10 items-center rounded-lg border p-1 ${
-              isOnDarkHero
-                ? 'border-white/14 bg-[#0E1428]'
-                : 'border-[#DFDDD2] bg-white'
-            }`}
+        {/* Right Enterprise Controls: Theme Toggle + Globe Dropdown Language Selector + CTA */}
+        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+          {/* Dark / Light Mode Toggle */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? t.themeLightLabel : t.themeDarkLabel}
+            title={theme === 'dark' ? t.themeLightLabel : t.themeDarkLabel}
+            className="tactile-press inline-flex size-10 items-center justify-center rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--line-strong)]"
           >
-            {(['vi', 'en'] as const).map((code) => {
-              const selected = lang === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => onToggleLang(code)}
-                  aria-pressed={selected}
-                  className={`relative z-10 h-8 min-w-10 rounded-md px-2.5 font-mono text-xs font-semibold transition-colors duration-150 ${
-                    selected
-                      ? isOnDarkHero
-                        ? 'text-[#070B18]'
-                        : 'text-[#F6F7FB]'
-                      : isOnDarkHero
-                        ? 'text-[#A7B0C6] hover:text-white'
-                        : 'text-[#464856] hover:text-[#12131A]'
-                  }`}
+            {theme === 'dark' ? (
+              <Sun className="size-4 text-[#FFC933]" strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <Moon className="size-4 text-[#12161F]" strokeWidth={1.9} aria-hidden="true" />
+            )}
+          </button>
+
+          {/* Enterprise Globe Language Dropdown (FSoft / Viettel / NVIDIA pattern) */}
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+              aria-expanded={langMenuOpen}
+              aria-haspopup="listbox"
+              aria-label="Chọn ngôn ngữ hiển thị"
+              className="tactile-press inline-flex h-10 items-center gap-2 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--line-strong)]"
+            >
+              <Globe className="size-3.5 text-[var(--brand-teal)]" strokeWidth={1.9} aria-hidden="true" />
+              <span>{t.langName}</span>
+              <ChevronDown
+                className={`size-3.5 text-[var(--ink-muted)] transition-transform duration-150 ${
+                  langMenuOpen ? 'rotate-180' : ''
+                }`}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </button>
+
+            <AnimatePresence>
+              {langMenuOpen && (
+                <motion.div
+                  role="listbox"
+                  aria-label="Ngôn ngữ"
+                  initial={{ opacity: 0, scale: 0.96, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -4 }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
+                  style={{ transformOrigin: 'top right' }}
+                  className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-[var(--line-strong)] bg-[var(--bg-surface)] p-1.5 shadow-xl"
                 >
-                  {selected && (
-                    <motion.span
-                      layoutId="header-lang-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className={`absolute inset-0 -z-10 rounded-md ${
-                        isOnDarkHero ? 'bg-[#F8C630]' : 'bg-[#12131A]'
-                      }`}
-                    />
-                  )}
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
+                  {languages.map((opt) => {
+                    const active = lang === opt.code;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => {
+                          onChangeLang(opt.code);
+                          setLangMenuOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                          active
+                            ? 'bg-[var(--bg-surface-2)] font-semibold text-[var(--ink-primary)]'
+                            : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                            {opt.tag}
+                          </span>
+                          <span>{opt.label}</span>
+                        </span>
+                        {active && (
+                          <Check
+                            className="size-3.5 text-[var(--brand-teal)]"
+                            strokeWidth={2.2}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <a
             href="#contact"
-            className={`btn-tactile inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-sm font-semibold ${
-              isOnDarkHero
-                ? 'bg-[#F6F7FB] text-[#070B18] hover:bg-white'
-                : 'bg-[#12131A] text-[#F6F7FB] hover:bg-[#252736]'
-            }`}
+            className="tactile-press inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--cta-bg)] px-4 text-xs font-bold text-[var(--cta-ink)] hover:opacity-90"
           >
             <span>{t.contact}</span>
-            <ArrowUpRight className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <ArrowUpRight className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
           </a>
         </div>
 
+        {/* Mobile Controls */}
         <div className="flex items-center gap-2 sm:hidden">
           <button
             type="button"
-            onClick={() => onToggleLang(lang === 'vi' ? 'en' : 'vi')}
-            aria-label={lang === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt'}
-            className={`inline-flex size-11 items-center justify-center rounded-lg border font-mono text-xs font-semibold ${
-              isOnDarkHero
-                ? 'border-white/15 bg-[#0E1428] text-white'
-                : 'border-[#DFDDD2] bg-white text-[#12131A]'
-            }`}
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? t.themeLightLabel : t.themeDarkLabel}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)]"
           >
-            {lang.toUpperCase()}
+            {theme === 'dark' ? (
+              <Sun className="size-4 text-[#FFC933]" aria-hidden="true" />
+            ) : (
+              <Moon className="size-4" aria-hidden="true" />
+            )}
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-            className={`inline-flex size-11 items-center justify-center rounded-lg border ${
-              isOnDarkHero
-                ? 'border-white/15 bg-[#0E1428] text-white'
-                : 'border-[#DFDDD2] bg-white text-[#12131A]'
-            }`}
+            aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)]"
           >
             {mobileOpen ? (
               <X className="size-5" strokeWidth={1.8} aria-hidden="true" />
@@ -205,36 +231,57 @@ export function Header({ lang, onToggleLang, t }: HeaderProps) {
         </div>
       </div>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            id="mobile-nav-panel"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="border-t border-[#DFDDD2] bg-[#F5F4EE] px-5 py-4 lg:hidden"
+            transition={{ duration: 0.16 }}
+            className="border-t border-[var(--line-subtle)] bg-[var(--bg-canvas)] px-5 py-5 lg:hidden"
           >
             <nav aria-label="Điều hướng di động" className="flex flex-col gap-1">
-              {navItems.map((item) => (
+              {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-[#12131A] hover:bg-[#ECEAE1]"
+                  className="rounded-lg px-3 py-2.5 text-base font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-4 border-t border-[#DFDDD2] pt-3">
+
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--line-subtle)] pt-4">
+              <div className="flex items-center gap-2">
+                {languages.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => {
+                      onChangeLang(opt.code);
+                      setMobileOpen(false);
+                    }}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                      lang === opt.code
+                        ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                        : 'border border-[var(--line-subtle)] text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="btn-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#12131A] px-4 text-sm font-semibold text-[#F6F7FB]"
+                className="inline-flex h-10 items-center gap-1 rounded-full bg-[var(--cta-bg)] px-4 text-xs font-bold text-[var(--cta-ink)]"
               >
                 <span>{t.contact}</span>
-                <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
           </motion.div>

@@ -1,109 +1,92 @@
-import {
-  Bot,
-  ScanEye,
-  FileText,
-  BarChart3,
-  AudioLines,
-  Compass,
-} from 'lucide-react';
-import type { SiteDictionary } from '../data/siteContent';
-import { Reveal, SpotlightCard } from './Reveal';
+import type { CapabilityItem, SiteDictionary } from '../data/siteContent';
+import { Reveal } from './Reveal';
 
 interface CapabilitiesSectionProps {
-  t: SiteDictionary['capabilitiesSection'];
+  t: SiteDictionary['capabilities'];
 }
 
-const CAPABILITY_ICONS: Record<string, typeof Bot> = {
-  agent: Bot,
-  vision: ScanEye,
-  ocr: FileText,
-  data: BarChart3,
-  speech: AudioLines,
-  consulting: Compass,
-};
-
-function CapabilityMicroVisual({ id }: { id: string }) {
+/**
+ * Custom editorial vector schematics for the 6 core technologies —
+ * ZERO generic robot icons or cookie-cutter icon-in-a-box squares!
+ */
+function CapabilitySchematic({ id }: { id: CapabilityItem['id'] }) {
   switch (id) {
     case 'agent':
       return (
-        <div className="rounded-lg border border-white/8 bg-[#070B18] px-3 py-2 font-mono text-[10px] text-[#A7B0C6]">
-          <div className="flex items-center justify-between">
-            <span className="text-[#1CC8B6]">&gt; agent.retrieve(docs)</span>
-            <span className="text-[#F8C630]">200 OK</span>
-          </div>
-          <div className="mt-1 truncate text-white/80">
-            source: quy_trinh_noi_bo_v3.pdf · p.14
-          </div>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="27" r="7" stroke="#FFC933" strokeWidth="1.8" />
+          <path d="M27 27H72M92 27H138" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.4" />
+          <rect x="72" y="16" width="22" height="22" rx="5" stroke="#22C9B4" strokeWidth="1.8" />
+          <circle cx="148" cy="17" r="5" stroke="#3B82F6" strokeWidth="1.6" />
+          <circle cx="148" cy="37" r="5" stroke="#22C9B4" strokeWidth="1.6" />
+          <path d="M94 23L143 17M94 31L143 37" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="2 3" />
+        </svg>
       );
     case 'vision':
       return (
-        <div className="relative flex h-[50px] items-center justify-between rounded-lg border border-white/8 bg-[#070B18] px-3 font-mono text-[10px]">
-          <div className="relative flex h-7 w-16 items-center justify-center rounded border border-dashed border-[#1CC8B6] bg-[#1CC8B6]/10 text-[9px] text-[#1CC8B6]">
-            QC_PASS
-          </div>
-          <div className="text-right text-[#A7B0C6]">
-            <div className="text-white/85">FPS: 60.0</div>
-            <div className="text-[#1CC8B6]">Conf: 0.994</div>
-          </div>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          <path d="M16 18V10H24M76 10H84V18M84 36V44H76M24 44H16V36" stroke="#22C9B4" strokeWidth="1.8" />
+          <rect x="28" y="18" width="44" height="18" rx="3" stroke="#FFC933" strokeWidth="1.4" strokeDasharray="3 3" />
+          <circle cx="50" cy="27" r="3" fill="#22C9B4" />
+          <text x="98" y="25" fill="currentColor" opacity="0.65" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            QC · 99.4%
+          </text>
+          <text x="98" y="38" fill="#22C9B4" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            REAL-TIME
+          </text>
+        </svg>
       );
     case 'ocr':
       return (
-        <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-white/8 bg-[#070B18] p-2 font-mono text-[10px]">
-          <div className="rounded bg-white/5 px-2 py-1">
-            <span className="text-[#8E99B4]">MST: </span>
-            <span className="text-white">011084xxxx</span>
-          </div>
-          <div className="rounded bg-white/5 px-2 py-1">
-            <span className="text-[#8E99B4]">VAT: </span>
-            <span className="text-[#F8C630]">8% · Khớp</span>
-          </div>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          <rect x="14" y="8" width="32" height="38" rx="3" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.5" />
+          <path d="M20 17H40M20 24H36M20 31H40" stroke="#FFC933" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M54 27H76" stroke="#22C9B4" strokeWidth="1.5" strokeDasharray="2 2" />
+          <rect x="82" y="12" width="76" height="12" rx="3" stroke="#22C9B4" strokeWidth="1.4" />
+          <rect x="82" y="30" width="58" height="12" rx="3" stroke="#3B82F6" strokeWidth="1.4" />
+        </svg>
       );
     case 'data':
       return (
-        <div className="flex h-[50px] items-center justify-between rounded-lg border border-white/8 bg-[#070B18] px-3">
-          <svg viewBox="0 0 120 28" className="h-6 w-28" fill="none" aria-hidden="true">
-            <path
-              d="M2 23L24 19L46 21L68 11L92 13L118 4"
-              stroke="#4679F6"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <circle cx="118" cy="4" r="3" fill="#F8C630" />
-          </svg>
-          <span className="font-mono text-[10px] font-semibold text-[#1CC8B6] tabular-nums">
-            +18.4%
-          </span>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          <path d="M14 42H164" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.2" />
+          <path
+            d="M18 36L48 30L78 33L110 18L138 21L160 10"
+            stroke="#3B82F6"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <circle cx="110" cy="18" r="3" fill="#22C9B4" />
+          <circle cx="160" cy="10" r="3.5" fill="#FFC933" />
+          <text x="18" y="51" fill="currentColor" opacity="0.5" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            T09     T10     T11     T12
+          </text>
+        </svg>
       );
     case 'speech':
       return (
-        <div className="flex h-[50px] items-center justify-between rounded-lg border border-white/8 bg-[#070B18] px-3">
-          <div className="flex items-center gap-1" aria-hidden="true">
-            {[10, 20, 14, 24, 16, 22, 11, 18, 25, 13, 17].map((h, i) => (
-              <span
-                key={i}
-                style={{ height: `${h}px` }}
-                className={`w-1 rounded-full ${
-                  i % 3 === 0 ? 'bg-[#F8C630]' : 'bg-[#1CC8B6]'
-                }`}
-              />
-            ))}
-          </div>
-          <span className="font-mono text-[10px] text-[#A7B0C6]">vi-VN · STT</span>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          {[12, 22, 16, 32, 24, 38, 18, 28, 36, 14, 26, 30, 16, 20].map((h, idx) => (
+            <rect
+              key={idx}
+              x={16 + idx * 10}
+              y={27 - h / 2}
+              width="3.4"
+              height={h}
+              rx="1.7"
+              fill={idx % 4 === 0 ? '#FFC933' : idx % 2 === 0 ? '#22C9B4' : '#3B82F6'}
+            />
+          ))}
+        </svg>
       );
     default:
       return (
-        <div className="flex h-[50px] items-center justify-between rounded-lg border border-white/8 bg-[#070B18] px-3 font-mono text-[10px] text-[#E5E9F5]">
-          <span className="rounded bg-white/8 px-2 py-0.5">Audit</span>
-          <span className="text-[#8E99B4]">→</span>
-          <span className="rounded bg-white/8 px-2 py-0.5">Pilot</span>
-          <span className="text-[#8E99B4]">→</span>
-          <span className="rounded bg-[#1CC8B6]/20 px-2 py-0.5 text-[#1CC8B6]">Scale</span>
-        </div>
+        <svg viewBox="0 0 180 54" className="h-12 w-40" fill="none" aria-hidden="true">
+          <circle cx="26" cy="27" r="7" stroke="#FFC933" strokeWidth="1.8" />
+          <circle cx="86" cy="27" r="7" stroke="#22C9B4" strokeWidth="1.8" />
+          <circle cx="146" cy="27" r="7" stroke="#3B82F6" strokeWidth="1.8" />
+          <path d="M33 27H79M93 27H139" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />
+        </svg>
       );
   }
 }
@@ -112,55 +95,50 @@ export function CapabilitiesSection({ t }: CapabilitiesSectionProps) {
   return (
     <section
       id="capabilities"
-      className="bg-hero-blueprint border-b border-[#1D2540] py-20 text-[#F6F7FB] sm:py-28"
+      className="border-b border-[var(--line-subtle)] bg-[var(--bg-alt)] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="max-w-3xl">
-          <p className="text-sm font-semibold text-[#1CC8B6]">{t.eyebrow}</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold leading-[1.14] tracking-tight text-white sm:text-4xl">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 xl:pr-20 2xl:pr-8">
+        <Reveal className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold tracking-[0.24em] uppercase text-[var(--brand-teal)]">
+            {t.eyebrow}
+          </p>
+          <h2 className="mt-3 text-balance text-3xl font-bold leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-4xl lg:text-[44px]">
             {t.title}
           </h2>
-          <p className="mt-4 max-w-[64ch] text-pretty text-base leading-relaxed text-[#B5BED4]">
+          <p className="mt-4 text-pretty text-base leading-relaxed text-[var(--ink-secondary)]">
             {t.subtitle}
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {t.items.map((cap, idx) => {
-            const Icon = CAPABILITY_ICONS[cap.id] ?? Bot;
-            return (
-              <Reveal key={cap.id} delay={idx * 0.05}>
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#0E1428]/90 p-6 transition-transform duration-200 hover:-translate-y-0.5">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white/8 text-[#1CC8B6] ring-1 ring-white/12">
-                        <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-xs text-[#8E99B4] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                    </div>
+        {/* Seamless Architectural Hairline Grid */}
+        <div className="mt-14 grid grid-cols-1 border-t border-l border-[var(--line-subtle)] sm:grid-cols-2 lg:grid-cols-3">
+          {t.items.map((cap, idx) => (
+            <Reveal
+              key={cap.id}
+              delay={idx * 0.04}
+              className="group flex flex-col justify-between border-r border-b border-[var(--line-subtle)] bg-[var(--bg-surface)]/55 p-8 transition-colors duration-200 hover:bg-[var(--bg-surface)] sm:p-9"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-4">
+                  <CapabilitySchematic id={cap.id} />
+                  <span className="font-serif-editorial text-xl italic text-[var(--ink-muted)]">
+                    0{idx + 1}
+                  </span>
+                </div>
 
-                    <div className="mt-4">
-                      <CapabilityMicroVisual id={cap.id} />
-                    </div>
+                <h3 className="mt-6 text-xl font-bold tracking-tight text-[var(--ink-primary)]">
+                  {cap.title}
+                </h3>
+                <p className="mt-2.5 text-pretty text-[15px] leading-[1.68] text-[var(--ink-secondary)]">
+                  {cap.description}
+                </p>
+              </div>
 
-                    <h3 className="mt-4 text-lg font-bold text-white">{cap.title}</h3>
-                    <p className="mt-2 text-pretty text-sm leading-relaxed text-[#B5BED4]">
-                      {cap.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-white/10 pt-3.5">
-                    <div className="text-[11px] font-medium text-[#8E99B4]">{t.appliedLabel}</div>
-                    <div className="mt-0.5 text-xs font-semibold text-[#F8C630]">
-                      {cap.appliedIn}
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </Reveal>
-            );
-          })}
+              <div className="mt-7 border-t border-[var(--line-subtle)] pt-3.5 font-mono text-[11px] text-[var(--brand-teal)]">
+                {cap.domains}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
