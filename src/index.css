@@ -1,68 +1,68 @@
 @import "tailwindcss";
 
 @layer base {
-  /* Default: Rich Studio Dark Mode (warm obsidian charcoal + gold/teal/ocean S-Tensor DNA) */
+  /* Dark Mode: Neutral Studio Carbon + Official STENSOR Gold & East-Sea Cobalt */
   :root,
   [data-theme="dark"] {
-    --bg-canvas: #0A0D12;
-    --bg-alt: #0E131B;
-    --bg-surface: #131923;
-    --bg-surface-2: #1A2230;
-    --bg-glass: rgba(10, 13, 18, 0.82);
+    --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --font-editorial: "Newsreader", Georgia, serif;
+    --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-    --ink-primary: #F4F3EE;
-    --ink-secondary: #B0B8C6;
-    --ink-muted: #7C8597;
+    --bg-canvas: #101113;
+    --bg-alt: #16181B;
+    --bg-surface: #1C1E22;
+    --bg-surface-2: #25282E;
 
-    --line-subtle: rgba(244, 243, 238, 0.11);
-    --line-strong: rgba(244, 243, 238, 0.24);
+    --ink-primary: #F4F5F7;
+    --ink-secondary: #B0B6C0;
+    --ink-muted: #8B929E;
 
+    --line-subtle: rgba(244, 245, 247, 0.11);
+    --line-strong: rgba(244, 245, 247, 0.24);
+
+    /* Functional accents derived directly from the official STENSOR emblem */
     --brand-gold: #FFC933;
-    --brand-teal: #22C9B4;
+    --brand-gold-fill: #FFC933;
     --brand-blue: #3B82F6;
-    --brand-coral: #F26A44;
+    --brand-cyan: #22D3EE;
+    --signal-danger: #E11D48;
 
     --cta-bg: #FFC933;
-    --cta-ink: #0A0D12;
-    --note-ink: #FFD54F;
-    --dot-grid: rgba(244, 243, 238, 0.055);
+    --cta-ink: #101113;
   }
 
-  /* Daylight Warm Archival Paper Mode */
+  /* Light Mode: Crisp Mineral Paper + Carbon Ink + Accessible Amber & Ultramarine */
   [data-theme="light"] {
-    --bg-canvas: #F5F3EC;
-    --bg-alt: #ECE9DF;
+    --bg-canvas: #FAFAFB;
+    --bg-alt: #F1F2F5;
     --bg-surface: #FFFFFF;
-    --bg-surface-2: #F0EDE3;
-    --bg-glass: rgba(245, 243, 236, 0.86);
+    --bg-surface-2: #E6E8ED;
 
-    --ink-primary: #12161F;
-    --ink-secondary: #434B59;
-    --ink-muted: #6C7483;
+    --ink-primary: #111317;
+    --ink-secondary: #434852;
+    --ink-muted: #5C626E;
 
-    --line-subtle: rgba(18, 22, 31, 0.12);
-    --line-strong: rgba(18, 22, 31, 0.26);
+    --line-subtle: rgba(17, 19, 23, 0.11);
+    --line-strong: rgba(17, 19, 23, 0.24);
 
-    --brand-gold: #D99600;
-    --brand-teal: #0D8A7B;
-    --brand-blue: #2563EB;
-    --brand-coral: #D8512B;
+    --brand-gold: #9E6800;
+    --brand-gold-fill: #F5B800;
+    --brand-blue: #1D4ED8;
+    --brand-cyan: #0E7490;
+    --signal-danger: #BE123C;
 
-    --cta-bg: #12161F;
-    --cta-ink: #F5F3EC;
-    --note-ink: #C84B24;
-    --dot-grid: rgba(18, 22, 31, 0.06);
+    --cta-bg: #111317;
+    --cta-ink: #FAFAFB;
   }
 
   html {
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    /* Prevent sticky header from ever clipping section headings on anchor jump */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.25rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 240ms ease, color 240ms ease;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   body {
@@ -72,25 +72,20 @@
 
   ::selection {
     background-color: #FFC933;
-    color: #0A0D12;
+    color: #101113;
   }
 
   code,
-  pre,
-  .font-mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  pre {
+    font-family: var(--font-code);
   }
 
-  .font-serif-editorial {
-    font-family: "Newsreader", Georgia, serif;
-  }
-
-  .font-hand {
-    font-family: "Patrick Hand", cursive, sans-serif;
+  .font-editorial {
+    font-family: var(--font-editorial);
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-teal);
+    outline: 2px solid var(--brand-blue);
     outline-offset: 3px;
   }
 
@@ -102,28 +97,17 @@
   }
 }
 
-.bg-dot-field {
-  background-image: radial-gradient(var(--dot-grid) 1.15px, transparent 1.15px);
-  background-size: 26px 26px;
-}
-
-.stensor-s-gradient-text {
-  background: linear-gradient(95deg, #FFC933 0%, #34D399 48%, #3B82F6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .tactile-press {
   transition:
-    transform 160ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
 }
 
 .tactile-press:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {

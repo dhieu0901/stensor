@@ -1,20 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import {
-  Copy,
-  Check,
-  ArrowRight,
-  ArrowUpRight,
-  AlertCircle,
-  Shuffle,
-} from 'lucide-react';
-import {
   STENSOR_CONTACT,
   type Lang,
   type PillarId,
   type SiteDictionary,
 } from '../data/siteContent';
 import { StensorLogo } from './StensorLogo';
-import { Reveal } from './Reveal';
+import { IconArrowUpRight, IconCopy, IconTick } from './Icons';
 
 interface ContactAndFooterProps {
   lang: Lang;
@@ -24,8 +16,6 @@ interface ContactAndFooterProps {
   pillars: SiteDictionary['solutions']['items'];
   selectedPillar: PillarId | 'general';
   onChangePillar: (id: PillarId | 'general') => void;
-  seed: number;
-  onMutateSeed: () => void;
 }
 
 interface FieldErrors {
@@ -42,8 +32,6 @@ export function ContactAndFooter({
   pillars,
   selectedPillar,
   onChangePillar,
-  seed,
-  onMutateSeed,
 }: ContactAndFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -71,7 +59,7 @@ export function ContactAndFooter({
     .join('\n');
 
   const mailtoHref = `mailto:${STENSOR_CONTACT.email}?subject=${encodeURIComponent(
-    `[STENSOR] ${company.trim() || name.trim()} - ${selectedBranchTitle}`,
+    `[Stensor] ${company.trim() || name.trim()} - ${selectedBranchTitle}`,
   )}&body=${encodeURIComponent(compiledBrief)}`;
 
   const handleSubmit = (e: FormEvent) => {
@@ -98,29 +86,28 @@ export function ContactAndFooter({
   };
 
   const inputClass =
-    'mt-2 min-h-12 w-full rounded-xl border border-[var(--line-subtle)] bg-[var(--bg-surface)] px-4 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--brand-teal)]';
+    'mt-2 min-h-12 w-full rounded-lg border border-[var(--line-subtle)] bg-[var(--bg-surface)] px-4 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--brand-blue)]';
 
   return (
     <>
       <section id="contact" className="bg-[var(--bg-canvas)] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 xl:pr-20 2xl:pr-8">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <p className="font-mono text-xs font-semibold tracking-[0.24em] uppercase text-[var(--brand-teal)]">
-                {t.eyebrow}
+            <div className="lg:col-span-5">
+              <p className="text-sm font-semibold text-[var(--brand-gold)]">
+                {t.lead}
               </p>
-              <h2 className="mt-3 text-balance text-3xl font-bold leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-4xl lg:text-[44px]">
+              <h2 className="mt-2.5 text-balance text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl lg:text-[42px]">
                 {t.title}
               </h2>
               <p className="mt-4 max-w-[46ch] text-pretty text-base leading-relaxed text-[var(--ink-secondary)]">
                 {t.subtitle}
               </p>
 
-              {/* Quick-fill scenario chips */}
               <div className="mt-8">
-                <div className="font-hand text-base text-[var(--note-ink)]">
-                  * {t.quickChipsLabel}
-                </div>
+                <p className="text-xs font-semibold text-[var(--ink-muted)]">
+                  {t.quickChipsLabel}
+                </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {t.quickChips.map((chip) => (
                     <button
@@ -134,9 +121,9 @@ export function ContactAndFooter({
                           setErrors((prev) => ({ ...prev, message: undefined }));
                         }
                       }}
-                      className="tactile-press rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-left text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--line-strong)] hover:text-[var(--ink-primary)]"
+                      className="tactile-press rounded-lg border border-[var(--line-subtle)] bg-[var(--bg-alt)] px-3.5 py-2 text-left text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--line-strong)] hover:text-[var(--ink-primary)]"
                     >
-                      + {chip.label}
+                      {chip.label}
                     </button>
                   ))}
                 </div>
@@ -147,7 +134,7 @@ export function ContactAndFooter({
                   <span className="text-[var(--ink-muted)]">Hotline: </span>
                   <a
                     href={STENSOR_CONTACT.phoneHref}
-                    className="font-mono font-bold text-[var(--ink-primary)] underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--brand-teal)] tabular-nums"
+                    className="font-bold text-[var(--ink-primary)] underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--brand-blue)] tabular-nums"
                   >
                     {STENSOR_CONTACT.phoneDisplay}
                   </a>
@@ -156,20 +143,20 @@ export function ContactAndFooter({
                   <span className="text-[var(--ink-muted)]">Email: </span>
                   <a
                     href={`mailto:${STENSOR_CONTACT.email}`}
-                    className="font-mono font-semibold text-[var(--brand-teal)] underline underline-offset-4"
+                    className="font-semibold text-[var(--brand-blue)] underline underline-offset-4"
                   >
                     {STENSOR_CONTACT.email}
                   </a>
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.06} className="lg:col-span-7">
+            <div className="lg:col-span-7">
               {!submitted ? (
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-5 rounded-3xl border border-[var(--line-subtle)] bg-[var(--bg-alt)] p-6 sm:p-8"
+                  className="space-y-5 rounded-xl border border-[var(--line-strong)] bg-[var(--bg-alt)] p-6 sm:p-8"
                 >
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
@@ -193,9 +180,8 @@ export function ContactAndFooter({
                         className={inputClass}
                       />
                       {errors.name && (
-                        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#E04F33]">
-                          <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                          <span>{errors.name}</span>
+                        <p role="alert" className="mt-1.5 text-xs font-medium text-[var(--signal-danger)]">
+                          {errors.name}
                         </p>
                       )}
                     </div>
@@ -221,9 +207,8 @@ export function ContactAndFooter({
                         className={inputClass}
                       />
                       {errors.email && (
-                        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#E04F33]">
-                          <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                          <span>{errors.email}</span>
+                        <p role="alert" className="mt-1.5 text-xs font-medium text-[var(--signal-danger)]">
+                          {errors.email}
                         </p>
                       )}
                     </div>
@@ -308,53 +293,52 @@ export function ContactAndFooter({
                       }}
                       placeholder={t.messagePlaceholder}
                       aria-invalid={Boolean(errors.message)}
-                      className="mt-2 w-full rounded-xl border border-[var(--line-subtle)] bg-[var(--bg-surface)] p-4 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--brand-teal)]"
+                      className="mt-2 w-full rounded-lg border border-[var(--line-subtle)] bg-[var(--bg-surface)] p-4 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--brand-blue)]"
                     />
                     {errors.message && (
-                      <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#E04F33]">
-                        <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.message}</span>
+                      <p role="alert" className="mt-1.5 text-xs font-medium text-[var(--signal-danger)]">
+                        {errors.message}
                       </p>
                     )}
                   </div>
 
                   <button
                     type="submit"
-                    className="tactile-press inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--cta-bg)] px-8 py-3.5 text-sm font-bold text-[var(--cta-ink)] hover:opacity-92"
+                    className="tactile-press inline-flex min-h-12 items-center gap-2 rounded-lg bg-[var(--cta-bg)] px-7 py-3.5 text-sm font-bold text-[var(--cta-ink)] hover:opacity-90"
                   >
                     <span>{t.submitBtn}</span>
-                    <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
+                    <IconArrowUpRight className="size-4" aria-hidden="true" />
                   </button>
                 </form>
               ) : (
-                <div className="space-y-5 rounded-3xl border border-[var(--line-strong)] bg-[var(--bg-surface)] p-6 sm:p-8">
-                  <p className="text-lg font-bold text-[var(--brand-teal)]">{t.readyTitle}</p>
+                <div className="space-y-5 rounded-xl border border-[var(--line-strong)] bg-[var(--bg-surface)] p-6 sm:p-8">
+                  <p className="text-lg font-bold text-[var(--brand-blue)]">{t.readyTitle}</p>
                   <p className="text-pretty text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {t.readyBody}
                   </p>
 
-                  <pre className="overflow-x-auto rounded-xl border border-[var(--line-subtle)] bg-[var(--bg-alt)] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink-primary)]">
+                  <pre className="overflow-x-auto rounded-lg border border-[var(--line-subtle)] bg-[var(--bg-alt)] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink-primary)]">
                     {compiledBrief}
                   </pre>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
                       href={mailtoHref}
-                      className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--cta-bg)] px-6 text-xs font-bold text-[var(--cta-ink)]"
+                      className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--cta-bg)] px-5 text-xs font-bold text-[var(--cta-ink)]"
                     >
                       <span>{t.openMailBtn}</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <IconArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
 
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line-strong)] px-5 text-xs font-semibold text-[var(--ink-primary)]"
+                      className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--line-strong)] px-4 text-xs font-semibold text-[var(--ink-primary)]"
                     >
                       {copied ? (
-                        <Check className="size-4 text-[var(--brand-teal)]" aria-hidden="true" />
+                        <IconTick className="size-3.5 text-[var(--brand-blue)]" aria-hidden="true" />
                       ) : (
-                        <Copy className="size-4" aria-hidden="true" />
+                        <IconCopy className="size-3.5" aria-hidden="true" />
                       )}
                       <span>{copied ? t.copiedBtn : t.copyBtn}</span>
                     </button>
@@ -369,44 +353,26 @@ export function ContactAndFooter({
                   </div>
                 </div>
               )}
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Footer with Generative Sketch Counter & Oversized STENSOR Wordmark */}
-      <footer className="overflow-hidden border-t border-[var(--line-subtle)] bg-[var(--bg-alt)] pt-16 pb-10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 xl:pr-20 2xl:pr-8">
+      <footer className="border-t border-[var(--line-subtle)] bg-[var(--bg-alt)] pt-16 pb-10">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12">
             <div className="md:col-span-5">
               <StensorLogo size="md" showSubline />
-              <p className="font-serif-editorial mt-4 text-xl italic text-[var(--ink-primary)]">
+              <p className="font-editorial mt-4 text-xl italic text-[var(--ink-primary)]">
                 {footer.motto}
               </p>
               <p className="mt-2 max-w-sm text-xs leading-relaxed text-[var(--ink-muted)]">
                 {lang === 'vi' ? STENSOR_CONTACT.addressVi : STENSOR_CONTACT.addressEn}
               </p>
-
-              <div className="mt-5 flex items-center gap-3">
-                <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                  {footer.seedPrefix} #{seed}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onMutateSeed();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="tactile-press inline-flex items-center gap-1.5 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--line-strong)]"
-                >
-                  <Shuffle className="size-3 text-[var(--brand-gold)]" aria-hidden="true" />
-                  <span>{footer.redrawBtn}</span>
-                </button>
-              </div>
             </div>
 
             <div className="md:col-span-2">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--ink-primary)]">
+              <h3 className="text-xs font-bold text-[var(--ink-primary)]">
                 {footer.companyCol}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
@@ -416,8 +382,8 @@ export function ContactAndFooter({
                   </a>
                 </li>
                 <li>
-                  <a href="#workflow" className="hover:text-[var(--ink-primary)]">
-                    {nav.workflow}
+                  <a href="#news" className="hover:text-[var(--ink-primary)]">
+                    {nav.news}
                   </a>
                 </li>
                 <li>
@@ -429,7 +395,7 @@ export function ContactAndFooter({
             </div>
 
             <div className="md:col-span-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--ink-primary)]">
+              <h3 className="text-xs font-bold text-[var(--ink-primary)]">
                 {footer.solutionsCol}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
@@ -453,14 +419,14 @@ export function ContactAndFooter({
             </div>
 
             <div className="md:col-span-2">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--ink-primary)]">
+              <h3 className="text-xs font-bold text-[var(--ink-primary)]">
                 {footer.connectCol}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
                 <li>
                   <a
                     href={STENSOR_CONTACT.phoneHref}
-                    className="font-mono hover:text-[var(--ink-primary)] tabular-nums"
+                    className="font-medium hover:text-[var(--ink-primary)] tabular-nums"
                   >
                     {STENSOR_CONTACT.phoneDisplay}
                   </a>
@@ -468,7 +434,7 @@ export function ContactAndFooter({
                 <li>
                   <a
                     href={`mailto:${STENSOR_CONTACT.email}`}
-                    className="font-mono text-xs hover:text-[var(--ink-primary)]"
+                    className="text-xs font-medium hover:text-[var(--ink-primary)]"
                   >
                     {STENSOR_CONTACT.email}
                   </a>
@@ -481,24 +447,16 @@ export function ContactAndFooter({
                     className="inline-flex items-center gap-1 whitespace-nowrap hover:text-[var(--ink-primary)]"
                   >
                     <span>Facebook Stensor</span>
-                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    <IconArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Monumental Studio Wordmark Strip */}
-          <div
-            aria-hidden="true"
-            className="select-none border-t border-[var(--line-subtle)] pt-6 text-center text-[clamp(48px,11vw,148px)] font-extrabold leading-[0.88] tracking-[0.06em] opacity-90"
-          >
-            <span className="stensor-s-gradient-text">STENSOR</span>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-subtle)] pt-6 text-xs text-[var(--ink-muted)]">
             <span>{footer.copyright}</span>
-            <span className="font-mono tracking-widest">VIETNAM · AI · TENSOR</span>
+            <span>{STENSOR_CONTACT.companyLegal}</span>
           </div>
         </div>
       </footer>

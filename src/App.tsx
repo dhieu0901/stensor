@@ -7,12 +7,10 @@ import {
   type ThemeMode,
 } from './data/siteContent';
 import { Header } from './components/Header';
-import { SCurveRail } from './components/SCurveRail';
 import { HeroSection } from './components/HeroSection';
-import { StorySection } from './components/StorySection';
+import { StorySection, NewsSection } from './components/StorySection';
 import { PillarsSection } from './components/PillarsSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { WorkflowAndNewsSection } from './components/WorkflowAndNewsSection';
 import { StudioAndCareersSection } from './components/StudioAndCareersSection';
 import { ContactAndFooter } from './components/ContactAndFooter';
 
@@ -27,9 +25,6 @@ export function App() {
     }
     return 'dark';
   });
-  const [seed, setSeed] = useState<number>(() =>
-    Math.floor(1000 + Math.random() * 9000),
-  );
   const [activePillar, setActivePillar] = useState<PillarId>('operations');
   const [contactBranch, setContactBranch] = useState<PillarId | 'general'>('operations');
 
@@ -52,14 +47,10 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleMutateSeed = () => {
-    setSeed(Math.floor(1000 + Math.random() * 9000));
-  };
-
-  const handlePickDomainFromHero = (id: PillarId, scrollToBench = false) => {
+  const handlePickStation = (id: PillarId, jumpToSolutions = false) => {
     setActivePillar(id);
     setContactBranch(id);
-    if (scrollToBench) {
+    if (jumpToSolutions) {
       document.getElementById('solutions')?.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -86,23 +77,18 @@ export function App() {
           t={dict.nav}
         />
 
-        <SCurveRail nodes={dict.sNodes} />
-
         <main className="flex-1">
           <HeroSection
             lang={lang}
             t={dict.hero}
             theme={theme}
-            seed={seed}
-            onMutateSeed={handleMutateSeed}
             activePillar={activePillar}
-            onPickDomain={handlePickDomainFromHero}
+            onPickStation={handlePickStation}
           />
 
-          <StorySection t={dict.story} sNodes={dict.sNodes} />
+          <StorySection t={dict.story} />
 
           <PillarsSection
-            lang={lang}
             t={dict.solutions}
             activePillar={activePillar}
             onSelectPillar={handleSelectPillar}
@@ -111,9 +97,9 @@ export function App() {
 
           <CapabilitiesSection t={dict.capabilities} />
 
-          <WorkflowAndNewsSection t={dict.workflow} />
+          <NewsSection t={dict.news} />
 
-          <StudioAndCareersSection lang={lang} t={dict.studio} />
+          <StudioAndCareersSection t={dict.studio} />
 
           <ContactAndFooter
             lang={lang}
@@ -123,8 +109,6 @@ export function App() {
             pillars={dict.solutions.items}
             selectedPillar={contactBranch}
             onChangePillar={setContactBranch}
-            seed={seed}
-            onMutateSeed={handleMutateSeed}
           />
         </main>
       </div>
