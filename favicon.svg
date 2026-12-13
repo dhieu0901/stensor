@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="#090C12"/>
+  <path
+    d="M42 18C36 12.8 22 13.5 20.8 20.2C19.6 26.5 32 30 36.2 36.6C40.5 43.4 39.2 49.6 31 51.8C27 52.8 24.5 54 23.2 55.2"
+    stroke="url(#fav_s)"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Hanoi Golden Star nestled inside the northern bowl -->
+  <path
+    d="M31 19.2L32.1 21.6L34.7 21.9L32.8 23.7L33.3 26.3L31 25L28.7 26.3L29.2 23.7L27.3 21.9L29.9 21.6L31 19.2Z"
+    fill="#FFC933"
+  />
+  <!-- Hoang Sa & Truong Sa -->
+  <circle cx="46.5" cy="28" r="2.6" fill="#25D0B8"/>
+  <circle cx="47.5" cy="46.5" r="2.6" fill="#3B82F6"/>
+  <defs>
+    <linearGradient id="fav_s" x1="31" y1="13" x2="31" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC933"/>
+      <stop offset="0.48" stop-color="#25D0B8"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+</svg>
